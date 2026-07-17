@@ -1,0 +1,38 @@
+apiVersion: modos.pleiades/v1alpha1
+kind: Component
+metadata:
+  name: codex-development-environment
+  repository: Zheke32174/codex-env
+  visibility: public
+  lifecycle: experimental
+  defaultBranch: master
+spec:
+  roles:
+    - coding-environment
+    - reproducible-toolchain-profile
+    - isolated-agent-workspace
+  authority: local-enforcement
+  inputs:
+    - environment-manifests
+    - source-snapshots
+    - bounded-development-tasks
+  outputs:
+    - environment-receipts
+    - build-observations
+    - candidate-artifacts
+  capabilitiesProvided:
+    - workspace.development.host
+    - toolchain.provision.local
+    - artifact.build.proposed
+  capabilitiesRequired:
+    - workspace.isolated
+    - package.install.scoped
+    - steward.approval.host-change
+    - audit.append
+  dataClasses:
+    - public
+    - internal
+    - untrusted
+  failurePolicy: fail-closed
+  promotionPolicy: evidence-gated
+  notes: Environment provisioning is bounded to declared workspaces. Host-wide mutation remains steward-approved and reversible.
